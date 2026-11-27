@@ -9,8 +9,8 @@
 #include <type_traits>
 #include <vector>
 
-#include "../utility/two-pointers.hpp"
-// https://github.com/shogo314/shogo-library/blob/4bf7186583aab637052483a0405b096031a02ca0/src/others/subarray-sum.hpp
+#include "two-pointers.hpp"
+// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/utility/subarray-sum.hpp
 
 namespace internal_subarray_sum {
 // i < j かつ p[j] - p[i] <= k となる組 (i, j) の個数

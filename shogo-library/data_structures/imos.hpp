@@ -13,7 +13,7 @@
 
 #include "../algebra/acted-monoid.hpp"
 #include "../utility/traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/4bf7186583aab637052483a0405b096031a02ca0/src/data_structures/imos.hpp
+// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/data_structures/imos.hpp
 
 /**
  * @brief imos法で区間作用、1点取得する。

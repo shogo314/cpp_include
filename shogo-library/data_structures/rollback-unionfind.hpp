@@ -10,7 +10,7 @@
 #include <vector>
 
 #include "unionfind.hpp"
-// https://github.com/shogo314/shogo-library/blob/4bf7186583aab637052483a0405b096031a02ca0/src/data_structures/rollback-unionfind.hpp
+// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/data_structures/rollback-unionfind.hpp
 
 /**
  * @brief union by size を使い、経路圧縮をせずに更新履歴を残す UnionFind

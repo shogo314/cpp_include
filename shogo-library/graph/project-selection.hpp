@@ -10,7 +10,7 @@
 #include <vector>
 
 #include "max-flow.hpp"
-// https://github.com/shogo314/shogo-library/blob/4bf7186583aab637052483a0405b096031a02ca0/src/graph/project-selection.hpp
+// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/graph/project-selection.hpp
 
 /**
  * @brief 燃やす埋める (Project Selection Problem)

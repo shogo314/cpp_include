@@ -10,7 +10,7 @@
 #include "../graph/graph_util.hpp"
 #include "manhattan.hpp"
 #include "vector.hpp"
-// https://github.com/shogo314/shogo-library/blob/4bf7186583aab637052483a0405b096031a02ca0/src/geometry/manhattan-mst.hpp
+// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/geometry/manhattan-mst.hpp
 
 /**
  * @brief 点の集合で、2 点を結ぶ辺の重みをマンハッタン距離 |dx| + |dy| とした完全グラフの最小全域木 O(n log n)

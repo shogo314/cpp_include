@@ -13,7 +13,7 @@
 #include <utility>
 
 #include "../utility/traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/4bf7186583aab637052483a0405b096031a02ca0/src/data_structures/priority_counter.hpp
+// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/data_structures/priority_counter.hpp
 
 template <typename T, std::size_t K = 1, class Compare = std::less<T>, ENABLE_IF_T(K >= 1)>
 struct PriorityCounter {
@@ -46,6 +46,13 @@ struct PriorityCounter {
             }
         }
         return k;
+    }
+
+    /** @brief 保持している上位 K 種類の個数の総和 O(K) */
+    constexpr mapped_type total() const {
+        mapped_type result = 0;
+        for (const auto& entry : data) result += entry.second;
+        return result;
     }
 
     constexpr void inc(const key_type& x, const mapped_type& c = 1) {

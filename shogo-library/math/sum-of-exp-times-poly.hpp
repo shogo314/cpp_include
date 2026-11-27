@@ -13,7 +13,7 @@
 #include "combinatorics.hpp"
 #include "lagrange-interpolation.hpp"
 #include "prime.hpp"
-// https://github.com/shogo314/shogo-library/blob/4bf7186583aab637052483a0405b096031a02ca0/src/math/sum-of-exp-times-poly.hpp
+// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/math/sum-of-exp-times-poly.hpp
 
 namespace internal_sum_of_exp_times_poly {
 // 0^d, 1^d, ..., m^d を、素数は累乗、合成数は最小素因数との積で O(m) 回の掛け算で求める

@@ -17,7 +17,7 @@
 #include <vector>
 
 #include "../utility/traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/4bf7186583aab637052483a0405b096031a02ca0/src/data_structures/counter.hpp
+// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/data_structures/counter.hpp
 
 template <typename T = long long>
 struct Counter {
@@ -33,6 +33,7 @@ struct Counter {
     };
     std::map<key_type, mapped_type> data;
     std::set<value_type, CompareFrequency> frequency;
+    mapped_type total_count = 0;
 
    public:
     void inc(const key_type& key, const mapped_type& t = 1) {
@@ -76,10 +77,11 @@ struct Counter {
         return res += b;
     }
     Counter& operator-=(const Counter& o) {
-        // 自分自身を引くと、走査中の o.data の要素を inc が消してしまう
+        // 自分自身を引くと、走査中の o.data の要素を dec が消してしまう
         if (this == &o) {
             data.clear();
             frequency.clear();
+            total_count = 0;
             return *this;
         }
         for (const auto& [i, c] : o.data) {
@@ -105,12 +107,10 @@ struct Counter {
     }
     /**
      * @brief 重複を含めた要素数 (個数の総和)
-     * @note Python の collections.Counter.total() と同じ。O(異なる値の個数)
+     * @note Python の collections.Counter.total() と同じ。O(1)
      */
     mapped_type total() const {
-        mapped_type ret = 0;
-        for (const auto& [key, cnt] : data) ret += cnt;
-        return ret;
+        return total_count;
     }
     mapped_type get(const key_type& key) const {
         auto itr = data.find(key);
@@ -120,6 +120,7 @@ struct Counter {
     void set(const key_type& key, const mapped_type& t) {
         assert(t >= 0);
         auto itr = data.find(key);
+        total_count += t - (itr == data.end() ? 0 : itr->second);
         if (itr != data.end()) frequency.erase(*itr);
         if (t > 0) {
             data[key] = t;

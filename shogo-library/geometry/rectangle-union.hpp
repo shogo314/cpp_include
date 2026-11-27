@@ -11,7 +11,7 @@
 #include <vector>
 
 #include "rectangle.hpp"
-// https://github.com/shogo314/shogo-library/blob/4bf7186583aab637052483a0405b096031a02ca0/src/geometry/rectangle-union.hpp
+// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/geometry/rectangle-union.hpp
 
 /**
  * @brief 軸に平行な長方形 [l, r) × [d, u) の和集合の面積 (走査線) O(n log n)
