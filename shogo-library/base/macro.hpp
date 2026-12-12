@@ -7,7 +7,7 @@
 
 #include "io.hpp"
 #include "type_alias.hpp"
-// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/base/macro.hpp
+// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/base/macro.hpp
 
 #pragma GCC target("avx2")
 #pragma GCC optimize("O3")

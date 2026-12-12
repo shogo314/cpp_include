@@ -11,7 +11,7 @@
 #include "internal/predicates.hpp"
 #include "segment.hpp"
 #include "vector.hpp"
-// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/geometry/triangle.hpp
+// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/geometry/triangle.hpp
 
 /**
  * @brief 一直線上にない 3 頂点で表す三角形。等値比較では頂点の順序を無視する

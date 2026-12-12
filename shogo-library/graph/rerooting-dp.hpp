@@ -12,7 +12,7 @@
 #include <vector>
 
 #include "tree.hpp"
-// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/graph/rerooting-dp.hpp
+// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/graph/rerooting-dp.hpp
 
 /** @brief 辺を切ったときの両側の DP 値 */
 template <typename V>

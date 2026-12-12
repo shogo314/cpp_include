@@ -15,7 +15,7 @@
 #include "eulerian-trail.hpp"
 #include "graph.hpp"
 #include "shortest-path.hpp"
-// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/graph/chinese-postman.hpp
+// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/graph/chinese-postman.hpp
 
 namespace internal_chinese_postman {
 /**

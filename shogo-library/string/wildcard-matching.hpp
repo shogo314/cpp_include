@@ -13,7 +13,7 @@
 
 #include "../math/convolution.hpp"
 #include "../math/modint.hpp"
-// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/string/wildcard-matching.hpp
+// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/string/wildcard-matching.hpp
 
 /**
  * @brief text の中で pattern と一致する開始位置を昇順に返す。wildcard の要素はどの要素とも一致する (text と pattern の両方で使える) O((N + M) log (N + M))

@@ -12,7 +12,7 @@
 
 #include "internal/predicates.hpp"
 #include "vector.hpp"
-// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/geometry/line.hpp
+// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/geometry/line.hpp
 
 /**
  * @brief 2 点で表す直線。p1 != p2 が必要。等値比較は同じ直線かを判定する

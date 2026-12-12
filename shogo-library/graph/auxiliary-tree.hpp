@@ -11,7 +11,7 @@
 
 #include "heavy-light-decomposition.hpp"
 #include "tree.hpp"
-// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/graph/auxiliary-tree.hpp
+// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/graph/auxiliary-tree.hpp
 
 /**
  * @brief Auxiliary Tree (指定した頂点とその LCA だけを残して圧縮した木)

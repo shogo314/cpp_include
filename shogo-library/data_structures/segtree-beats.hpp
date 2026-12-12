@@ -17,7 +17,7 @@
 #include "../algebra/acted-monoid.hpp"
 #include "../algebra/beats-acted-monoid.hpp"
 #include "../utility/traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/9270f747aaf6d1ccb08a867b96500ab01bbb8745/src/data_structures/segtree-beats.hpp
+// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/data_structures/segtree-beats.hpp
 
 /**
  * @brief Segment Tree Beats
