@@ -9,7 +9,7 @@
 #include <vector>
 
 #include "../utility/range.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/data_structures/imos-2d.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/data_structures/imos-2d.hpp
 
 /**
  * @brief 2 次元のいもす法 (長方形への加算をためておき、最後にまとめて各マスの値を求める)

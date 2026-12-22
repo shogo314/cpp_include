@@ -12,7 +12,7 @@
 #include "convolution.hpp"
 #include "fps.hpp"
 #include "multipoint.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/math/combinatorial-sequences.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/math/combinatorial-sequences.hpp
 
 /**
  * @brief 分割数 p(0), ..., p(n) (n を正の整数の和に分ける方法の数。和の順番は区別しない) O(n log n)

@@ -1,8 +1,8 @@
 #pragma once
 
 /**
- * @file rbst.hpp
- * @brief 平衡二分木 (RBST) による列
+ * @file foldable-dynamic-sequence.hpp
+ * @brief ランダム化二分探索木 (RBST) による区間集約付き動的列
  */
 
 #include <cassert>
@@ -16,9 +16,9 @@
 
 #include "../algebra/acted-monoid.hpp"
 #include "../utility/traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/data_structures/rbst.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/data_structures/foldable-dynamic-sequence.hpp
 
-namespace internal_rbst {
+namespace internal_foldable_dynamic_sequence {
 #if __cplusplus < 202002L
 template <typename M, typename = void>
 struct has_acted : std::false_type {};
@@ -29,39 +29,39 @@ struct has_acted<M, std::void_t<typename M::F>> : std::true_type {};
 struct NoAct {
     using F = NoAct;
 };
-}  // namespace internal_rbst
+}  // namespace internal_foldable_dynamic_sequence
 
 /**
- * @brief 平衡二分木 (RBST) による列
+ * @brief ランダム化二分探索木 (RBST) による区間集約付き動的列
  *
  * 位置で扱う列。k 番目への挿入・削除、区間積、区間反転、split・merge を期待 O(log n) で行う
  * モノイド (algebra/monoid.hpp) か作用素付きモノイド (algebra/acted-monoid.hpp) を乗せる。作用素付きなら区間作用もできる
  * 作用素付きモノイドの mapping は (f, x) か (f, x, sz) の形にする (列の位置は挿入・削除で変わるので (f, x, l, r) は使えない)
  * 頂点は型ごとに共有する配列に置くので、同じ型の木どうしで split・merge できる
  * 例:
- * RBST<acted_monoid::AddSum<long long>> t(v);
+ * FoldableDynamicSequence<acted_monoid::AddSum<long long>> t(v);
  * t.insert(2, x); t.erase(0); t.reverse(1, 4); t.apply(0, 3, 10); t.prod(1, 3);
- * RBST<acted_monoid::AddSum<long long>> u = t.split(2);  // t は先頭 2 個、u は残り
+ * FoldableDynamicSequence<acted_monoid::AddSum<long long>> u = t.split(2);  // t は先頭 2 個、u は残り
  * t.merge(std::move(u));                                 // 元に戻す
  *
  * @tparam M モノイドか作用素付きモノイド
  */
 template <typename M>
-class RBST {
+class FoldableDynamicSequence {
    public:
     using S = typename M::S;
 #if __cplusplus >= 202002L
     static constexpr bool acted = requires { typename M::F; };
 #else
-    static constexpr bool acted = internal_rbst::has_acted<M>::value;
+    static constexpr bool acted = internal_foldable_dynamic_sequence::has_acted<M>::value;
 #endif
-    using F = typename std::conditional_t<acted, M, internal_rbst::NoAct>::F;
+    using F = typename std::conditional_t<acted, M, internal_foldable_dynamic_sequence::NoAct>::F;
 
    private:
 #if __cplusplus >= 202002L
-    static_assert(!acted || !requires(const M& m, const F& f, const S& x) { m.mapping(f, x, 0LL, 0LL); }, "RBST: mapping(f, x, l, r) は使えない");
+    static_assert(!acted || !requires(const M& m, const F& f, const S& x) { m.mapping(f, x, 0LL, 0LL); }, "FoldableDynamicSequence: mapping(f, x, l, r) は使えない");
 #else
-    static_assert(!acted || !internal_acted_monoid::has_mapping_lr<M>::value, "RBST: mapping(f, x, l, r) は使えない");
+    static_assert(!acted || !internal_acted_monoid::has_mapping_lr<M>::value, "FoldableDynamicSequence: mapping(f, x, l, r) は使えない");
 #endif
 
     // 頂点 0 は空の木を表す
@@ -238,13 +238,13 @@ class RBST {
         to_vector(node(t).r, res);
     }
 
-    class RBSTReference {
-        RBST& t;
+    class FoldableDynamicSequenceReference {
+        FoldableDynamicSequence& t;
         long long k;
 
        public:
-        RBSTReference(RBST& t, long long k) : t(t), k(k) {}
-        RBSTReference& operator=(const S& x) {
+        FoldableDynamicSequenceReference(FoldableDynamicSequence& t, long long k) : t(t), k(k) {}
+        FoldableDynamicSequenceReference& operator=(const S& x) {
             t.set(k, x);
             return *this;
         }
@@ -252,17 +252,17 @@ class RBST {
     };
 
     struct FromRoot {};
-    RBST(int root, const M& m, FromRoot) : m(m), root(root) {}
+    FoldableDynamicSequence(int root, const M& m, FromRoot) : m(m), root(root) {}
 
    public:
     /**
      * @brief 空の列
      */
-    explicit RBST(M m = M()) : m(std::move(m)) {}
+    explicit FoldableDynamicSequence(M m = M()) : m(std::move(m)) {}
     /**
      * @brief 長さ n で、すべて単位元の列
      */
-    explicit RBST(long long n, M m = M()) : RBST(std::vector<S>(n, m.e()), m) {}
+    explicit FoldableDynamicSequence(long long n, M m = M()) : FoldableDynamicSequence(std::vector<S>(n, m.e()), m) {}
     /**
      * @brief v の列 O(n)
      */
@@ -272,7 +272,7 @@ class RBST {
 #else
     template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R, S>::value)>
 #endif
-    explicit RBST(R&& v, M m = M()) : m(std::move(m)) {
+    explicit FoldableDynamicSequence(R&& v, M m = M()) : m(std::move(m)) {
         auto it = internal_traits::range_begin(v);
         root = build(it, 0, static_cast<int>(internal_traits::range_size(v)));
     }
@@ -280,17 +280,17 @@ class RBST {
     /**
      * @brief 複製する O(n)
      */
-    RBST(const RBST& o) : m(o.m) { root = const_cast<RBST&>(o).clone_tree(o.root); }
-    RBST(RBST&& o) noexcept : m(std::move(o.m)), root(o.root) { o.root = 0; }
-    RBST& operator=(const RBST& o) {
+    FoldableDynamicSequence(const FoldableDynamicSequence& o) : m(o.m) { root = const_cast<FoldableDynamicSequence&>(o).clone_tree(o.root); }
+    FoldableDynamicSequence(FoldableDynamicSequence&& o) noexcept : m(std::move(o.m)), root(o.root) { o.root = 0; }
+    FoldableDynamicSequence& operator=(const FoldableDynamicSequence& o) {
         if (this != &o) {
-            int c = const_cast<RBST&>(o).clone_tree(o.root);
+            int c = const_cast<FoldableDynamicSequence&>(o).clone_tree(o.root);
             free_tree(root);
             m = o.m, root = c;
         }
         return *this;
     }
-    RBST& operator=(RBST&& o) noexcept {
+    FoldableDynamicSequence& operator=(FoldableDynamicSequence&& o) noexcept {
         if (this != &o) {
             free_tree(root);
             m = std::move(o.m), root = o.root;
@@ -298,7 +298,7 @@ class RBST {
         }
         return *this;
     }
-    ~RBST() { free_tree(root); }
+    ~FoldableDynamicSequence() { free_tree(root); }
 
     /**
      * @brief 列の長さ
@@ -331,7 +331,7 @@ class RBST {
     /**
      * @brief k 番目の要素への参照 (代入すると set が呼ばれる)
      */
-    RBSTReference operator[](long long k) { return RBSTReference(*this, k); }
+    FoldableDynamicSequenceReference operator[](long long k) { return FoldableDynamicSequenceReference(*this, k); }
     /**
      * @brief k 番目の値を x にする
      */
@@ -399,18 +399,18 @@ class RBST {
     /**
      * @brief 末尾に other をつなげる。other は空になる
      */
-    void merge(RBST&& other) {
+    void merge(FoldableDynamicSequence&& other) {
         root = merge_node(root, other.root);
         other.root = 0;
     }
     /**
      * @brief 先頭 k 個を残し、残りを切り取って返す
      */
-    RBST split(long long k) {
+    FoldableDynamicSequence split(long long k) {
         assert(0 <= k && k <= size());
         auto [a, b] = split_node(root, static_cast<int>(k));
         root = a;
-        return RBST(b, m, FromRoot{});
+        return FoldableDynamicSequence(b, m, FromRoot{});
     }
 
     /**
@@ -485,7 +485,7 @@ class RBST {
         return res;
     }
     template <class CharT, class Traits>
-    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, RBST& t) {
+    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, FoldableDynamicSequence& t) {
         std::vector<S> v = t.to_vector();
         for (int i = 0; i < static_cast<int>(v.size()); i++) {
             if (i != 0) os << CharT(' ');
@@ -496,6 +496,6 @@ class RBST {
 };
 
 template <class R, typename M>
-RBST(R&&, M) -> RBST<M>;
+FoldableDynamicSequence(R&&, M) -> FoldableDynamicSequence<M>;
 template <typename M>
-RBST(std::initializer_list<typename M::S>, M) -> RBST<M>;
+FoldableDynamicSequence(std::initializer_list<typename M::S>, M) -> FoldableDynamicSequence<M>;

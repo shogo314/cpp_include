@@ -15,7 +15,7 @@
 
 #include "line.hpp"
 #include "vector.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/geometry/sphere.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/geometry/sphere.hpp
 
 /**
  * @brief 球

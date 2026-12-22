@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * @file lazy-segtree.hpp
+ * @file lazy-foldable-array.hpp
  * @brief 遅延伝搬セグメント木
  */
 
@@ -15,18 +15,18 @@
 
 #include "../algebra/acted-monoid.hpp"
 #include "../utility/traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/data_structures/lazy-segtree.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/data_structures/lazy-foldable-array.hpp
 
 /**
  * @brief 遅延伝搬セグメント木
  *
  * 例:
- * LazySegTree<acted_monoid::AffineSum<mint>> seg(v);
+ * LazyFoldableArray<acted_monoid::AffineSum<mint>> seg(v);
  *
  * @tparam A 作用素付きモノイド (algebra/acted-monoid.hpp)
  */
 template <typename A>
-class LazySegTree {
+class LazyFoldableArray {
    public:
     using S = typename A::S;
     using F = typename A::F;
@@ -58,13 +58,13 @@ class LazySegTree {
         lazy[k] = id();
     }
 
-    class LazySegTreeReference {
-        LazySegTree& segtree;
+    class LazyFoldableArrayReference {
+        LazyFoldableArray& segtree;
         long long k;
 
        public:
-        LazySegTreeReference(LazySegTree& segtree, long long k) : segtree(segtree), k(k) {}
-        LazySegTreeReference& operator=(const S& x) {
+        LazyFoldableArrayReference(LazyFoldableArray& segtree, long long k) : segtree(segtree), k(k) {}
+        LazyFoldableArrayReference& operator=(const S& x) {
             segtree.set(k, x);
             return *this;
         }
@@ -89,7 +89,7 @@ class LazySegTree {
      * @param n 要素数
      * @param a 作用素付きモノイド
      */
-    explicit LazySegTree(long long n = 0, A a = A()) : a(std::move(a)), n(n) {
+    explicit LazyFoldableArray(long long n = 0, A a = A()) : a(std::move(a)), n(n) {
         construct_data();
     }
     /**
@@ -104,7 +104,7 @@ class LazySegTree {
 #else
     template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R, S>::value)>
 #endif
-    explicit LazySegTree(R&& v, A a = A()) : LazySegTree(internal_traits::range_size(v), std::move(a)) {
+    explicit LazyFoldableArray(R&& v, A a = A()) : LazyFoldableArray(internal_traits::range_size(v), std::move(a)) {
         long long k = sz;
         for (auto&& x : v) data[k++] = S(std::forward<decltype(x)>(x));
         for (long long i = sz - 1; i > 0; i--) update(i);
@@ -133,9 +133,9 @@ class LazySegTree {
      * @brief 指定された要素への参照を返す
      *
      * @param k
-     * @return SegTreeReference 要素への参照 代入されるとset()が呼ばれる
+     * @return FoldableArrayReference 要素への参照 代入されるとset()が呼ばれる
      */
-    LazySegTreeReference operator[](long long k) { return LazySegTreeReference(*this, k); }
+    LazyFoldableArrayReference operator[](long long k) { return LazyFoldableArrayReference(*this, k); }
 
     /**
      * @brief 内容を出力する
@@ -147,7 +147,7 @@ class LazySegTree {
      * @return std::basic_ostream<CharT, Traits>& 出力ストリーム
      */
     template <class CharT, class Traits>
-    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, LazySegTree& rhs) {
+    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, LazyFoldableArray& rhs) {
         for (long long i = 0; i < rhs.n; i++) {
             if (i != 0) os << CharT(' ');
             os << rhs[i];
@@ -342,11 +342,11 @@ class LazySegTree {
 };
 
 template <typename A>
-LazySegTree(long long, A) -> LazySegTree<A>;
+LazyFoldableArray(long long, A) -> LazyFoldableArray<A>;
 template <class R, typename A>
-LazySegTree(R&&, A) -> LazySegTree<A>;
+LazyFoldableArray(R&&, A) -> LazyFoldableArray<A>;
 template <typename A>
-LazySegTree(std::initializer_list<typename A::S>, A) -> LazySegTree<A>;
+LazyFoldableArray(std::initializer_list<typename A::S>, A) -> LazyFoldableArray<A>;
 
 /**
  * @brief 区間最小値更新、区間最小値
@@ -354,53 +354,53 @@ LazySegTree(std::initializer_list<typename A::S>, A) -> LazySegTree<A>;
  * @tparam S 型
  */
 template <typename S>
-using RChminMinQ = LazySegTree<acted_monoid::ChminMin<S>>;
+using RChminMinQ = LazyFoldableArray<acted_monoid::ChminMin<S>>;
 /**
  * @brief 区間最大値更新、区間最大値
  *
  * @tparam S 型
  */
 template <typename S>
-using RChmaxMaxQ = LazySegTree<acted_monoid::ChmaxMax<S>>;
+using RChmaxMaxQ = LazyFoldableArray<acted_monoid::ChmaxMax<S>>;
 /**
  * @brief 区間加算、区間最小値
  *
  * @tparam S 型
  */
 template <typename S>
-using RAddMinQ = LazySegTree<acted_monoid::AddMin<S>>;
+using RAddMinQ = LazyFoldableArray<acted_monoid::AddMin<S>>;
 /**
  * @brief 区間加算、区間最大値
  *
  * @tparam S 型
  */
 template <typename S>
-using RAddMaxQ = LazySegTree<acted_monoid::AddMax<S>>;
+using RAddMaxQ = LazyFoldableArray<acted_monoid::AddMax<S>>;
 /**
  * @brief 区間加算、区間和
  *
  * @tparam S 型
  */
 template <typename S>
-using RAddSumQ = LazySegTree<acted_monoid::AddSum<S>>;
+using RAddSumQ = LazyFoldableArray<acted_monoid::AddSum<S>>;
 /**
  * @brief 区間変更、区間最小値
  *
  * @tparam S 型
  */
 template <typename S>
-using RUpdateMinQ = LazySegTree<acted_monoid::UpdateMin<S>>;
+using RUpdateMinQ = LazyFoldableArray<acted_monoid::UpdateMin<S>>;
 /**
  * @brief 区間変更、区間最大値
  *
  * @tparam S 型
  */
 template <typename S>
-using RUpdateMaxQ = LazySegTree<acted_monoid::UpdateMax<S>>;
+using RUpdateMaxQ = LazyFoldableArray<acted_monoid::UpdateMax<S>>;
 /**
  * @brief 区間変更、区間和
  *
  * @tparam S 型
  */
 template <typename S>
-using RUpdateSumQ = LazySegTree<acted_monoid::UpdateSum<S>>;
+using RUpdateSumQ = LazyFoldableArray<acted_monoid::UpdateSum<S>>;

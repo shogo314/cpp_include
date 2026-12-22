@@ -9,7 +9,7 @@
 #include <type_traits>
 
 #include "../vector.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/geometry/internal/predicates.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/geometry/internal/predicates.hpp
 
 namespace internal_predicates {
 // 整数座標の外積・体積の計算に使う型 (座標が 1e9 なら体積は 1e27 程度になる)

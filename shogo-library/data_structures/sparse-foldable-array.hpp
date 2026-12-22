@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * @file dynamic-segtree.hpp
+ * @file sparse-foldable-array.hpp
  * @brief 動的セグメント木
  */
 
@@ -10,21 +10,21 @@
 #include <vector>
 
 #include "../algebra/monoid.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/data_structures/dynamic-segtree.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/data_structures/sparse-foldable-array.hpp
 
 /**
  * @brief 動的セグメント木
  *
  * 要素数が大きくても使えるセグメント木。最初はすべて単位元で、更新したところのノードだけを作る
  * 例:
- * DynamicSegTree<monoid::Sum<long long>> seg(1000000000000000000);
+ * SparseFoldableArray<monoid::Sum<long long>> seg(1000000000000000000);
  * seg.set(123456789012, 5);
  * seg.prod(0, 1000000000000000000);  // 5
  *
  * @tparam M モノイド (algebra/monoid.hpp)
  */
 template <typename M>
-class DynamicSegTree {
+class SparseFoldableArray {
    public:
     using S = typename M::S;
 
@@ -46,13 +46,13 @@ class DynamicSegTree {
         return static_cast<int>(val.size()) - 1;
     }
 
-    class DynamicSegTreeReference {
-        DynamicSegTree& segtree;
+    class SparseFoldableArrayReference {
+        SparseFoldableArray& segtree;
         long long k;
 
        public:
-        DynamicSegTreeReference(DynamicSegTree& segtree, long long k) : segtree(segtree), k(k) {}
-        DynamicSegTreeReference& operator=(const S& x) {
+        SparseFoldableArrayReference(SparseFoldableArray& segtree, long long k) : segtree(segtree), k(k) {}
+        SparseFoldableArrayReference& operator=(const S& x) {
             segtree.set(k, x);
             return *this;
         }
@@ -127,7 +127,7 @@ class DynamicSegTree {
      * @param n 要素数
      * @param m モノイド
      */
-    explicit DynamicSegTree(long long n = 0, M m = M()) : m(std::move(m)), n(n), root(-1) {
+    explicit SparseFoldableArray(long long n = 0, M m = M()) : m(std::move(m)), n(n), root(-1) {
         assert(0 <= n);
     }
 
@@ -169,9 +169,9 @@ class DynamicSegTree {
      * @brief 指定された要素への参照を返す
      *
      * @param k
-     * @return DynamicSegTreeReference 要素への参照 代入されるとset()が呼ばれる
+     * @return SparseFoldableArrayReference 要素への参照 代入されるとset()が呼ばれる
      */
-    DynamicSegTreeReference operator[](long long k) { return DynamicSegTreeReference(*this, k); }
+    SparseFoldableArrayReference operator[](long long k) { return SparseFoldableArrayReference(*this, k); }
 
     /**
      * @brief 指定された要素の値をxに更新する
@@ -246,4 +246,4 @@ class DynamicSegTree {
 };
 
 template <typename M>
-DynamicSegTree(long long, M) -> DynamicSegTree<M>;
+SparseFoldableArray(long long, M) -> SparseFoldableArray<M>;

@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * @file segtree.hpp
+ * @file foldable-array.hpp
  * @brief セグメント木
  */
 
@@ -15,19 +15,19 @@
 
 #include "../algebra/monoid.hpp"
 #include "../utility/traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/data_structures/segtree.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/data_structures/foldable-array.hpp
 
 /**
  * @brief セグメント木
  *
  * 例:
- * SegTree<monoid::Max<int>> seg(n);
- * SegTree seg(v, Monoid([](int a, int b) { return a + b; }, 0));
+ * FoldableArray<monoid::Max<int>> seg(n);
+ * FoldableArray seg(v, Monoid([](int a, int b) { return a + b; }, 0));
  *
  * @tparam M モノイド (algebra/monoid.hpp)
  */
 template <typename M>
-class SegTree {
+class FoldableArray {
    public:
     using S = typename M::S;
 
@@ -41,13 +41,13 @@ class SegTree {
     std::vector<S> data;
     void update(long long k) { data[k] = op(data[2 * k], data[2 * k + 1]); }
 
-    class SegTreeReference {
-        SegTree& segtree;
+    class FoldableArrayReference {
+        FoldableArray& segtree;
         long long k;
 
        public:
-        SegTreeReference(SegTree& segtree, long long k) : segtree(segtree), k(k) {}
-        SegTreeReference& operator=(const S& x) {
+        FoldableArrayReference(FoldableArray& segtree, long long k) : segtree(segtree), k(k) {}
+        FoldableArrayReference& operator=(const S& x) {
             segtree.set(k, x);
             return *this;
         }
@@ -71,7 +71,7 @@ class SegTree {
      * @param n 要素数
      * @param m モノイド
      */
-    explicit SegTree(long long n = 0, M m = M()) : m(std::move(m)), n(n) {
+    explicit FoldableArray(long long n = 0, M m = M()) : m(std::move(m)), n(n) {
         construct_data();
     }
     /**
@@ -86,7 +86,7 @@ class SegTree {
 #else
     template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R, S>::value)>
 #endif
-    explicit SegTree(R&& v, M m = M()) : SegTree(static_cast<long long>(internal_traits::range_size(v)), std::move(m)) {
+    explicit FoldableArray(R&& v, M m = M()) : FoldableArray(static_cast<long long>(internal_traits::range_size(v)), std::move(m)) {
         long long k = sz;
         for (auto&& x : v) data[k++] = S(std::forward<decltype(x)>(x));
         for (long long i = sz - 1; i > 0; i--) update(i);
@@ -118,9 +118,9 @@ class SegTree {
      * @brief 指定された要素への参照を返す
      *
      * @param k
-     * @return SegTreeReference 要素への参照 代入されるとset()が呼ばれる
+     * @return FoldableArrayReference 要素への参照 代入されるとset()が呼ばれる
      */
-    SegTreeReference operator[](long long k) { return SegTreeReference(*this, k); }
+    FoldableArrayReference operator[](long long k) { return FoldableArrayReference(*this, k); }
 
     /**
      * @brief 内容を出力する
@@ -132,7 +132,7 @@ class SegTree {
      * @return std::basic_ostream<CharT, Traits>& 出力ストリーム
      */
     template <class CharT, class Traits>
-    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, const SegTree& rhs) {
+    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, const FoldableArray& rhs) {
         for (long long i = 0; i < rhs.n; i++) {
             if (i != 0) os << CharT(' ');
             os << rhs[i];
@@ -256,11 +256,11 @@ class SegTree {
 };
 
 template <typename M>
-SegTree(long long, M) -> SegTree<M>;
+FoldableArray(long long, M) -> FoldableArray<M>;
 template <class R, typename M>
-SegTree(R&&, M) -> SegTree<M>;
+FoldableArray(R&&, M) -> FoldableArray<M>;
 template <typename M>
-SegTree(std::initializer_list<typename M::S>, M) -> SegTree<M>;
+FoldableArray(std::initializer_list<typename M::S>, M) -> FoldableArray<M>;
 
 /**
  * @brief RangeMaxQuery
@@ -268,39 +268,39 @@ SegTree(std::initializer_list<typename M::S>, M) -> SegTree<M>;
  * @tparam S 型
  */
 template <typename S>
-using RMaxQ = SegTree<monoid::Max<S>>;
+using RMaxQ = FoldableArray<monoid::Max<S>>;
 /**
  * @brief RangeMinQuery
  *
  * @tparam S 型
  */
 template <typename S>
-using RMinQ = SegTree<monoid::Min<S>>;
+using RMinQ = FoldableArray<monoid::Min<S>>;
 /**
  * @brief RangeSumQuery
  *
  * @tparam S 型
  */
 template <typename S>
-using RSumQ = SegTree<monoid::Sum<S>>;
+using RSumQ = FoldableArray<monoid::Sum<S>>;
 /**
  * @brief RangeProdQuery
  *
  * @tparam S 型
  */
 template <typename S>
-using RProdQ = SegTree<monoid::Prod<S>>;
+using RProdQ = FoldableArray<monoid::Prod<S>>;
 /**
  * @brief RangeXorQuery
  *
  * @tparam S 型
  */
 template <typename S>
-using RXorQ = SegTree<monoid::Xor<S>>;
+using RXorQ = FoldableArray<monoid::Xor<S>>;
 /**
  * @brief RangeGcdQuery
  *
  * @tparam S 型
  */
 template <typename S>
-using RGcdQ = SegTree<monoid::Gcd<S>>;
+using RGcdQ = FoldableArray<monoid::Gcd<S>>;

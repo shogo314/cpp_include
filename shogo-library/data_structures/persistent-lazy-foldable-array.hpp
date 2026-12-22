@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * @file persistent-lazy-segtree.hpp
+ * @file persistent-lazy-foldable-array.hpp
  * @brief 永続遅延伝搬セグメント木
  */
 
@@ -16,7 +16,7 @@
 
 #include "../algebra/acted-monoid.hpp"
 #include "../utility/traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/data_structures/persistent-lazy-segtree.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/data_structures/persistent-lazy-foldable-array.hpp
 
 /**
  * @brief 永続遅延伝搬セグメント木
@@ -24,14 +24,14 @@
  * 更新すると新しい版を返し、元の版は変わらない。同じ木から作った版はノードを共有する
  * 別の版の区間をそのまま写した版も作れる
  * 例:
- * PersistentLazySegTree<acted_monoid::AffineSum<mint>> s0(v);
+ * PersistentLazyFoldableArray<acted_monoid::AffineSum<mint>> s0(v);
  * auto s1 = s0.apply(l, r, Affine<mint>{b, c});  // s0 はそのまま
  * auto s2 = s1.copy(s0, l, r);                   // [l, r) を s0 の値に戻した版
  *
  * @tparam A 作用素付きモノイド (algebra/acted-monoid.hpp)
  */
 template <typename A>
-class PersistentLazySegTree {
+class PersistentLazyFoldableArray {
    public:
     using S = typename A::S;
     using F = typename A::F;
@@ -72,7 +72,7 @@ class PersistentLazySegTree {
     F composition(const F& f, const F& g) const { return pool->a.composition(f, g); }
     F id() const { return pool->a.id(); }
 
-    PersistentLazySegTree(std::shared_ptr<Pool> pool, long long n, long long sz, int root) : pool(std::move(pool)), n(n), sz(sz), root(root) {}
+    PersistentLazyFoldableArray(std::shared_ptr<Pool> pool, long long n, long long sz, int root) : pool(std::move(pool)), n(n), sz(sz), root(root) {}
 
     void init_size() {
         sz = 1;
@@ -195,7 +195,7 @@ class PersistentLazySegTree {
      * @param n 要素数
      * @param a 作用素付きモノイド
      */
-    explicit PersistentLazySegTree(long long n = 0, A a = A()) : pool(std::make_shared<Pool>(std::move(a))), n(n) {
+    explicit PersistentLazyFoldableArray(long long n = 0, A a = A()) : pool(std::make_shared<Pool>(std::move(a))), n(n) {
         assert(0 <= n);
         init_size();
         root = pool->make_leaf(e());
@@ -213,7 +213,7 @@ class PersistentLazySegTree {
 #else
     template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R, S>::value)>
 #endif
-    explicit PersistentLazySegTree(R&& v, A a = A()) : pool(std::make_shared<Pool>(std::move(a))), n(internal_traits::range_size(v)) {
+    explicit PersistentLazyFoldableArray(R&& v, A a = A()) : pool(std::make_shared<Pool>(std::move(a))), n(internal_traits::range_size(v)) {
         init_size();
         auto it = internal_traits::range_begin(v);
         root = build(it, 0, sz);
@@ -266,7 +266,7 @@ class PersistentLazySegTree {
      * @return std::basic_ostream<CharT, Traits>& 出力ストリーム
      */
     template <class CharT, class Traits>
-    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, const PersistentLazySegTree& rhs) {
+    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, const PersistentLazyFoldableArray& rhs) {
         for (long long i = 0; i < rhs.n; i++) {
             if (i != 0) os << CharT(' ');
             os << rhs[i];
@@ -279,11 +279,11 @@ class PersistentLazySegTree {
      *
      * @param k インデックス
      * @param x 新しい値
-     * @return PersistentLazySegTree 新しい版 (自身は変わらない)
+     * @return PersistentLazyFoldableArray 新しい版 (自身は変わらない)
      */
-    PersistentLazySegTree set(long long k, const S& x) const {
+    PersistentLazyFoldableArray set(long long k, const S& x) const {
         assert(0 <= k && k < n);
-        return PersistentLazySegTree(pool, n, sz, set_rec(root, 0, sz, k, x));
+        return PersistentLazyFoldableArray(pool, n, sz, set_rec(root, 0, sz, k, x));
     }
 
     /**
@@ -309,9 +309,9 @@ class PersistentLazySegTree {
      *
      * @param k インデックス
      * @param f 作用素
-     * @return PersistentLazySegTree 新しい版 (自身は変わらない)
+     * @return PersistentLazyFoldableArray 新しい版 (自身は変わらない)
      */
-    PersistentLazySegTree apply(long long k, const F& f) const {
+    PersistentLazyFoldableArray apply(long long k, const F& f) const {
         assert(0 <= k && k < n);
         return apply(k, k + 1, f);
     }
@@ -321,12 +321,12 @@ class PersistentLazySegTree {
      * @param l 半開区間の開始
      * @param r 半開区間の終端 0<=l<=r<=n
      * @param f 作用素
-     * @return PersistentLazySegTree 新しい版 (自身は変わらない)
+     * @return PersistentLazyFoldableArray 新しい版 (自身は変わらない)
      */
-    PersistentLazySegTree apply(long long l, long long r, const F& f) const {
+    PersistentLazyFoldableArray apply(long long l, long long r, const F& f) const {
         assert(0 <= l && l <= r && r <= n);
         if (l == r) return *this;
-        return PersistentLazySegTree(pool, n, sz, apply_rec(root, 0, sz, l, r, f));
+        return PersistentLazyFoldableArray(pool, n, sz, apply_rec(root, 0, sz, l, r, f));
     }
 
     /**
@@ -335,13 +335,13 @@ class PersistentLazySegTree {
      * @param other 写す元の版 (自身と同じ木から作ったもの)
      * @param l 半開区間の開始
      * @param r 半開区間の終端 0<=l<=r<=n
-     * @return PersistentLazySegTree 新しい版 (自身も other も変わらない)
+     * @return PersistentLazyFoldableArray 新しい版 (自身も other も変わらない)
      */
-    PersistentLazySegTree copy(const PersistentLazySegTree& other, long long l, long long r) const {
+    PersistentLazyFoldableArray copy(const PersistentLazyFoldableArray& other, long long l, long long r) const {
         assert(pool == other.pool);
         assert(0 <= l && l <= r && r <= n);
         if (l == r) return *this;
-        return PersistentLazySegTree(pool, n, sz, copy_rec(root, other.root, 0, sz, l, r, id()));
+        return PersistentLazyFoldableArray(pool, n, sz, copy_rec(root, other.root, 0, sz, l, r, id()));
     }
 
     /**
@@ -391,8 +391,8 @@ class PersistentLazySegTree {
 };
 
 template <typename A>
-PersistentLazySegTree(long long, A) -> PersistentLazySegTree<A>;
+PersistentLazyFoldableArray(long long, A) -> PersistentLazyFoldableArray<A>;
 template <class R, typename A>
-PersistentLazySegTree(R&&, A) -> PersistentLazySegTree<A>;
+PersistentLazyFoldableArray(R&&, A) -> PersistentLazyFoldableArray<A>;
 template <typename A>
-PersistentLazySegTree(std::initializer_list<typename A::S>, A) -> PersistentLazySegTree<A>;
+PersistentLazyFoldableArray(std::initializer_list<typename A::S>, A) -> PersistentLazyFoldableArray<A>;

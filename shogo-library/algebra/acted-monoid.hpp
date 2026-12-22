@@ -26,7 +26,7 @@
 #include <utility>
 
 #include "monoid.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/algebra/acted-monoid.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/algebra/acted-monoid.hpp
 
 #if __cplusplus < 202002L
 namespace internal_acted_monoid {

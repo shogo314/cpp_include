@@ -15,7 +15,7 @@
 #include <vector>
 
 #include "traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/utility/vector_func.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/utility/vector_func.hpp
 
 /**
  * @brief 値を proj で写して comp の順に安定ソートしたときの添字の並び (APL の grade up)

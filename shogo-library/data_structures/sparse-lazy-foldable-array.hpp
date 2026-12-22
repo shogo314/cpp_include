@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * @file dynamic-lazy-segtree.hpp
+ * @file sparse-lazy-foldable-array.hpp
  * @brief 動的遅延伝搬セグメント木
  */
 
@@ -11,21 +11,21 @@
 #include <vector>
 
 #include "../algebra/acted-monoid.hpp"
-// https://github.com/shogo314/shogo-library/blob/8b91ee27f885e35c2d34e2272a9174a267e723a0/src/data_structures/dynamic-lazy-segtree.hpp
+// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/data_structures/sparse-lazy-foldable-array.hpp
 
 /**
  * @brief 動的遅延伝搬セグメント木
  *
  * 要素数が大きくても使える遅延伝搬セグメント木。最初はすべて単位元で、更新したところのノードだけを作る
  * 例:
- * DynamicLazySegTree<acted_monoid::AddSum<long long>> seg(1000000000000000000);
+ * SparseLazyFoldableArray<acted_monoid::AddSum<long long>> seg(1000000000000000000);
  * seg.apply(0, 1000000000000000000, 1);
  * seg.prod(10, 20);  // 10
  *
  * @tparam A 作用素付きモノイド (algebra/acted-monoid.hpp)
  */
 template <typename A>
-class DynamicLazySegTree {
+class SparseLazyFoldableArray {
    public:
     using S = typename A::S;
     using F = typename A::F;
@@ -45,13 +45,13 @@ class DynamicLazySegTree {
     std::vector<F> lazy;
     std::vector<int> left, right;
 
-    class DynamicLazySegTreeReference {
-        DynamicLazySegTree& segtree;
+    class SparseLazyFoldableArrayReference {
+        SparseLazyFoldableArray& segtree;
         long long k;
 
        public:
-        DynamicLazySegTreeReference(DynamicLazySegTree& segtree, long long k) : segtree(segtree), k(k) {}
-        DynamicLazySegTreeReference& operator=(const S& x) {
+        SparseLazyFoldableArrayReference(SparseLazyFoldableArray& segtree, long long k) : segtree(segtree), k(k) {}
+        SparseLazyFoldableArrayReference& operator=(const S& x) {
             segtree.set(k, x);
             return *this;
         }
@@ -178,7 +178,7 @@ class DynamicLazySegTree {
      * @param n 要素数
      * @param a 作用素付きモノイド
      */
-    explicit DynamicLazySegTree(long long n = 0, A a = A()) : a(std::move(a)), n(n), root(-1) {
+    explicit SparseLazyFoldableArray(long long n = 0, A a = A()) : a(std::move(a)), n(n), root(-1) {
         assert(0 <= n);
     }
 
@@ -222,9 +222,9 @@ class DynamicLazySegTree {
      * @brief 指定された要素への参照を返す
      *
      * @param k
-     * @return DynamicLazySegTreeReference 要素への参照 代入されるとset()が呼ばれる
+     * @return SparseLazyFoldableArrayReference 要素への参照 代入されるとset()が呼ばれる
      */
-    DynamicLazySegTreeReference operator[](long long k) { return DynamicLazySegTreeReference(*this, k); }
+    SparseLazyFoldableArrayReference operator[](long long k) { return SparseLazyFoldableArrayReference(*this, k); }
 
     /**
      * @brief 指定された要素の値をxに更新する
@@ -316,4 +316,4 @@ class DynamicLazySegTree {
 };
 
 template <typename A>
-DynamicLazySegTree(long long, A) -> DynamicLazySegTree<A>;
+SparseLazyFoldableArray(long long, A) -> SparseLazyFoldableArray<A>;
