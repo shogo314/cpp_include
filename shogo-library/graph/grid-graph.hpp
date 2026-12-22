@@ -14,7 +14,7 @@
 
 #include "../utility/range.hpp"
 #include "graph.hpp"
-// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/graph/grid-graph.hpp
+// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/graph/grid-graph.hpp
 
 /**
  * @brief 壁以外のマスを頂点とする、4 近傍・重み 1 の無向グラフ

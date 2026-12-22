@@ -10,7 +10,7 @@
 #include <vector>
 
 #include "two-pointers.hpp"
-// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/utility/subarray-sum.hpp
+// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/utility/subarray-sum.hpp
 
 namespace internal_subarray_sum {
 // i < j かつ p[j] - p[i] が k 以下 (Strict なら k 未満) となる組 (i, j) の個数

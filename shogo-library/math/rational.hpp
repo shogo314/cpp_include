@@ -13,7 +13,7 @@
 #include <utility>
 
 #include "../base/functions.hpp"
-// https://github.com/shogo314/shogo-library/blob/a39862662f5d404716e8c8985e5d395977a0b454/src/math/rational.hpp
+// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/math/rational.hpp
 
 /**
  * @brief 有理数 (分数)
