@@ -12,7 +12,7 @@
 #include <vector>
 
 #include "modular-arithmetic.hpp"
-// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/math/number-theory.hpp
+// https://github.com/shogo314/shogo-library/blob/6842d834f471004524292699c514e254ca138c04/src/math/number-theory.hpp
 
 namespace internal_number_theory {
 inline long long normalize_mod(long long r, long long m) {

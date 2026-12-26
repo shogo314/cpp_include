@@ -15,7 +15,7 @@
 
 #include "modint.hpp"
 #include "modular-arithmetic.hpp"
-// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/math/convolution.hpp
+// https://github.com/shogo314/shogo-library/blob/6842d834f471004524292699c514e254ca138c04/src/math/convolution.hpp
 
 /**
  * @brief 畳み込み

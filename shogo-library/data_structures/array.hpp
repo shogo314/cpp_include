@@ -1,5 +1,5 @@
 #pragma once
-// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/data_structures/array.hpp
+// https://github.com/shogo314/shogo-library/blob/6842d834f471004524292699c514e254ca138c04/src/data_structures/array.hpp
 
 /**
  * @file array.hpp
@@ -30,11 +30,7 @@ class Array {
     explicit Array(std::vector<T> v) : data(std::move(v)) {}
 
     Array(const Array&) = default;
-    Array& operator=(const Array& other) {
-        assert(size() == other.size());
-        data = other.data;
-        return *this;
-    }
+    Array& operator=(const Array&) = default;
 
     long long size() const { return static_cast<long long>(data.size()); }
     bool empty() const { return data.empty(); }

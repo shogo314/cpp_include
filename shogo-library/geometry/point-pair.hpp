@@ -16,7 +16,7 @@
 
 #include "polygon.hpp"
 #include "vector.hpp"
-// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/geometry/point-pair.hpp
+// https://github.com/shogo314/shogo-library/blob/6842d834f471004524292699c514e254ca138c04/src/geometry/point-pair.hpp
 
 /**
  * @brief closest_point_pair_squared の戻り値

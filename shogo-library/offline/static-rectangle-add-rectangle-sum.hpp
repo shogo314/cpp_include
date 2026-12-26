@@ -10,7 +10,7 @@
 
 #include "../data_structures/fenwick-tree.hpp"
 #include "../geometry/rectangle.hpp"
-// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/offline/static-rectangle-add-rectangle-sum.hpp
+// https://github.com/shogo314/shogo-library/blob/6842d834f471004524292699c514e254ca138c04/src/offline/static-rectangle-add-rectangle-sum.hpp
 
 /**
  * @brief 登録したすべての長方形加算を適用した後の長方形和をまとめて求める

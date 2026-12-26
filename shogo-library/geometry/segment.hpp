@@ -13,7 +13,7 @@
 
 #include "internal/predicates.hpp"
 #include "line.hpp"
-// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/geometry/segment.hpp
+// https://github.com/shogo314/shogo-library/blob/6842d834f471004524292699c514e254ca138c04/src/geometry/segment.hpp
 
 /**
  * @brief 2 端点で表す線分。長さ 0 も許す。等値比較では端点の順序を無視する

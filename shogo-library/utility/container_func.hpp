@@ -17,7 +17,7 @@
 
 #include "../base/functions.hpp"
 #include "traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/utility/container_func.hpp
+// https://github.com/shogo314/shogo-library/blob/6842d834f471004524292699c514e254ca138c04/src/utility/container_func.hpp
 
 #if __cplusplus >= 202002L
 #define METHOD_EXPAND(func)         \

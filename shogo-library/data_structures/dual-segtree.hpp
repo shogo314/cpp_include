@@ -13,7 +13,7 @@
 
 #include "../algebra/acted-monoid.hpp"
 #include "../utility/traits.hpp"
-// https://github.com/shogo314/shogo-library/blob/f4a9584f3adaff8c56df4ff1f20e52ac21156559/src/data_structures/dual-segtree.hpp
+// https://github.com/shogo314/shogo-library/blob/6842d834f471004524292699c514e254ca138c04/src/data_structures/dual-segtree.hpp
 
 /**
  * @brief 双対セグメント木 (区間作用、1点取得)
